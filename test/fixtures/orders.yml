@@ -1,0 +1,25 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  customer_name: MyString
+  phone: MyString
+  fulfillment: 1
+  address: MyText
+  ready_on: 2026-11-30
+  status: 1
+  payment_method: 1
+  payment_reference: MyString
+  total_cents: 1
+  notes: MyText
+
+two:
+  customer_name: MyString
+  phone: MyString
+  fulfillment: 1
+  address: MyText
+  ready_on: 2026-11-30
+  status: 1
+  payment_method: 1
+  payment_reference: MyString
+  total_cents: 1
+  notes: MyText
