@@ -1,7 +1,11 @@
 Rails.application.routes.draw do
+  get "up" => "rails/health#show", as: :rails_health_check
+
   resource :session
   resources :passwords, param: :token
 
   root "products#index"
   resources :products, only: [:index, :show]
+  resource :cart, only: :show
+  resources :cart_items, only: [:create, :update, :destroy]
 end
