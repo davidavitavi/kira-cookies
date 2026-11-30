@@ -8,6 +8,12 @@ class Product < ApplicationRecord
   scope :active, -> { where(active: true) }
 
   def price
-    price_cents / 100.0
+    price_cents && price_cents / 100.0
+  end
+
+  def price=(value)
+    self.price_cents = (BigDecimal(value.to_s.tr(",", ".")) * 100).round
+  rescue ArgumentError
+    self.price_cents = nil
   end
 end

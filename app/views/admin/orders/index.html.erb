@@ -1,0 +1,40 @@
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+  <h1 class="text-2xl font-bold text-amber-950">Pedidos</h1>
+  <nav class="flex flex-wrap gap-2 text-sm">
+    <%= link_to "Activos", admin_orders_path, class: filter_link_class(@status.nil?) %>
+    <% Order.statuses.keys.each do |status| %>
+      <%= link_to ApplicationHelper::STATUS_LABELS[status], admin_orders_path(status: status), class: filter_link_class(@status == status) %>
+    <% end %>
+  </nav>
+</div>
+
+<% if @orders.empty? %>
+  <p class="rounded-2xl bg-white p-6 text-gray-500 shadow-sm">No hay pedidos aquí.</p>
+<% else %>
+  <div class="overflow-x-auto rounded-2xl bg-white shadow-sm">
+    <table class="w-full text-sm">
+      <thead class="bg-gray-50 text-left text-gray-500">
+        <tr>
+          <th class="px-4 py-3">#</th>
+          <th class="px-4 py-3">Cliente</th>
+          <th class="px-4 py-3">Fecha</th>
+          <th class="px-4 py-3">Entrega</th>
+          <th class="px-4 py-3">Total</th>
+          <th class="px-4 py-3">Estado</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100">
+        <% @orders.each do |order| %>
+          <tr class="hover:bg-amber-50">
+            <td class="px-4 py-3"><%= link_to "##{order.id}", admin_order_path(order), class: "font-semibold text-amber-800 hover:underline" %></td>
+            <td class="px-4 py-3"><%= order.customer_name %></td>
+            <td class="px-4 py-3"><%= l(order.ready_on, format: :short) %></td>
+            <td class="px-4 py-3"><%= order.pickup? ? "Retiro" : "Delivery" %></td>
+            <td class="px-4 py-3 font-semibold"><%= money(order.total_cents) %></td>
+            <td class="px-4 py-3"><%= status_badge(order) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

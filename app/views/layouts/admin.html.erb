@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Admin · Kira Cookies</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link rel="icon" href="/icon.png" type="image/png">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-gray-50 min-h-screen">
+    <header class="bg-amber-900 text-white">
+      <nav class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-5">
+          <%= link_to "🍪 Kira Admin", admin_root_path, class: "font-bold text-lg" %>
+          <%= link_to "Pedidos", admin_orders_path, class: "hover:underline" %>
+          <%= link_to "Galletas", admin_products_path, class: "hover:underline" %>
+        </div>
+        <div class="flex items-center gap-4 text-sm">
+          <%= link_to "Ver tienda", root_path, target: "_blank", class: "hover:underline" %>
+          <%= button_to "Salir", session_path, method: :delete, class: "rounded bg-white/15 px-3 py-1 hover:bg-white/25 cursor-pointer" %>
+        </div>
+      </nav>
+    </header>
+
+    <div class="max-w-6xl mx-auto px-4">
+      <% if notice %>
+        <p class="mt-4 rounded-lg bg-green-100 px-4 py-3 text-green-800"><%= notice %></p>
+      <% end %>
+      <% if alert %>
+        <p class="mt-4 rounded-lg bg-red-100 px-4 py-3 text-red-800"><%= alert %></p>
+      <% end %>
+    </div>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+      <%= yield %>
+    </main>
+  </body>
+</html>
