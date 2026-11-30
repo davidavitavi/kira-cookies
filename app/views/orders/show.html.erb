@@ -1,0 +1,32 @@
+<section class="max-w-2xl mx-auto px-4 py-10">
+  <div class="rounded-2xl bg-white p-6 shadow-sm">
+    <p class="text-5xl">🍪</p>
+    <h1 class="mt-2 text-3xl font-bold text-amber-950">¡Gracias, <%= @order.customer_name %>!</h1>
+    <p class="mt-1 text-gray-600">Pedido #<%= @order.id %> · Estado: <%= @order.status.humanize %></p>
+
+    <div class="mt-6 space-y-1 text-sm text-gray-700">
+      <p><strong><%= @order.pickup? ? "Retiro" : "Delivery" %></strong> el <%= l(@order.ready_on, format: :long) %></p>
+      <% if @order.delivery? %>
+        <p>Dirección: <%= @order.address %></p>
+      <% end %>
+      <p>WhatsApp: <%= @order.phone %></p>
+    </div>
+
+    <div class="mt-6 border-t pt-4">
+      <% @order.order_items.includes(:product).each do |item| %>
+        <div class="flex justify-between text-sm py-1">
+          <span><%= item.quantity %> × <%= item.product.name %></span>
+          <span><%= money(item.subtotal_cents) %></span>
+        </div>
+      <% end %>
+      <div class="mt-3 border-t pt-3 flex justify-between font-bold text-lg">
+        <span>Total</span>
+        <span><%= money(@order.total_cents) %></span>
+      </div>
+    </div>
+
+    <div class="mt-6 rounded-lg bg-amber-100 px-4 py-3 text-amber-900 text-sm">
+      Guarda este enlace para ver tu pedido. Las instrucciones de pago van aquí (próximo paso).
+    </div>
+  </div>
+</section>

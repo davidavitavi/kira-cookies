@@ -8,4 +8,5 @@ Rails.application.routes.draw do
   resources :products, only: [:index, :show]
   resource :cart, only: :show
   resources :cart_items, only: [:create, :update, :destroy]
+  resources :orders, only: [:new, :create, :show], param: :token
 end

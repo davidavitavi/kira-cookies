@@ -28,7 +28,7 @@
 
     <div class="mt-6 flex items-center justify-between">
       <p class="text-xl font-bold text-amber-950">Total: <%= money(current_cart.total_cents) %></p>
-      <span class="rounded-lg bg-gray-200 px-5 py-2 text-gray-500">Pagar (próximo paso)</span>
+      <%= link_to "Continuar al pago", new_order_path, class: "rounded-lg bg-amber-800 px-5 py-2 text-white font-semibold hover:bg-amber-900" %>
     </div>
   <% end %>
 </section>
