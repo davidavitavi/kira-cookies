@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Cookie Shop" %></title>
+        <title><%= content_for(:title) || "Kira Cookies" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Cookie Shop">
+       <meta name="application-name" content="Kira Cookies">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -22,7 +22,7 @@
   <body class="bg-amber-50 min-h-screen">
     <header class="bg-white shadow-sm">
       <nav class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-        <%= link_to "🍪 Cookie Shop", root_path, class: "text-xl font-bold text-amber-900" %>
+                <%= link_to "🍪 Kira Cookies", root_path, class: "text-xl font-bold text-amber-900" %>
         <%= link_to "Carrito (#{current_cart.count})", cart_path, class: "rounded-full bg-amber-800 px-4 py-2 text-white font-semibold hover:bg-amber-900" %>
       </nav>
     </header>

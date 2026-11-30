@@ -1,8 +1,11 @@
-<section class="max-w-2xl mx-auto px-4 py-10">
+<section class="max-w-2xl mx-auto px-4 py-10 space-y-6">
   <div class="rounded-2xl bg-white p-6 shadow-sm">
     <p class="text-5xl">🍪</p>
     <h1 class="mt-2 text-3xl font-bold text-amber-950">¡Gracias, <%= @order.customer_name %>!</h1>
-    <p class="mt-1 text-gray-600">Pedido #<%= @order.id %> · Estado: <%= @order.status.humanize %></p>
+    <p class="mt-1 text-gray-600">
+      Pedido #<%= @order.id %> ·
+      <span class="font-semibold text-amber-800"><%= status_label(@order) %></span>
+    </p>
 
     <div class="mt-6 space-y-1 text-sm text-gray-700">
       <p><strong><%= @order.pickup? ? "Retiro" : "Delivery" %></strong> el <%= l(@order.ready_on, format: :long) %></p>
@@ -24,9 +27,84 @@
         <span><%= money(@order.total_cents) %></span>
       </div>
     </div>
-
-    <div class="mt-6 rounded-lg bg-amber-100 px-4 py-3 text-amber-900 text-sm">
-      Guarda este enlace para ver tu pedido. Las instrucciones de pago van aquí (próximo paso).
-    </div>
   </div>
+
+  <% if @order.pending_payment? %>
+    <div class="rounded-2xl bg-white p-6 shadow-sm">
+      <h2 class="text-xl font-bold text-amber-950">Cómo pagar</h2>
+      <p class="mt-1 text-sm text-gray-600">Paga <strong><%= money(@order.total_cents) %></strong> con uno de estos métodos y luego registra tu pago abajo.</p>
+
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-lg bg-amber-50 p-4 text-sm">
+          <p class="font-semibold text-amber-900 mb-2">Pago Móvil</p>
+          <% PaymentDetails::PAGO_MOVIL.each do |label, value| %>
+            <p><span class="text-gray-500"><%= label %>:</span> <%= value %></p>
+          <% end %>
+        </div>
+        <div class="rounded-lg bg-amber-50 p-4 text-sm">
+          <p class="font-semibold text-amber-900 mb-2">Zelle</p>
+          <% PaymentDetails::ZELLE.each do |label, value| %>
+            <p><span class="text-gray-500"><%= label %>:</span> <%= value %></p>
+          <% end %>
+        </div>
+      </div>
+
+      <%= form_with model: @order, url: order_payment_path(@order), method: :patch, class: "mt-6 space-y-4" do |f| %>
+        <% if @order.errors.any? %>
+          <div class="rounded-lg bg-red-100 px-4 py-3 text-red-800">
+            <ul class="list-disc pl-5">
+              <% @order.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <fieldset>
+          <legend class="text-sm font-medium text-gray-700">¿Cómo pagaste?</legend>
+          <div class="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+            <% ApplicationHelper::PAYMENT_LABELS.each do |value, label| %>
+              <label class="flex items-center gap-2"><%= f.radio_button :payment_method, value %> <%= label %></label>
+            <% end %>
+          </div>
+        </fieldset>
+
+        <div>
+          <%= f.label :payment_reference, "Número de referencia", class: "block text-sm font-medium text-gray-700" %>
+          <%= f.text_field :payment_reference, class: "mt-1 w-full rounded-lg border border-gray-300 px-3 py-2" %>
+        </div>
+
+        <div>
+          <%= f.label :payment_receipt, "Capture del pago (imagen o PDF)", class: "block text-sm font-medium text-gray-700" %>
+          <%= f.file_field :payment_receipt, accept: "image/*,application/pdf", class: "mt-1 block w-full text-sm" %>
+        </div>
+
+        <p class="text-xs text-gray-500">Si pagas en efectivo, deja la referencia y el capture en blanco.</p>
+
+        <%= f.submit "Registrar pago", class: "w-full rounded-lg bg-amber-800 px-5 py-3 text-white font-semibold hover:bg-amber-900 cursor-pointer" %>
+      <% end %>
+    </div>
+
+  <% elsif @order.payment_submitted? %>
+    <div class="rounded-2xl bg-amber-100 p-6 text-amber-900">
+      <p class="font-semibold">Recibimos tu pago (<%= payment_label(@order.payment_method) %>).</p>
+      <p class="mt-1 text-sm">Lo estamos verificando y te confirmaremos por WhatsApp.</p>
+    </div>
+
+  <% elsif @order.cancelled? %>
+    <div class="rounded-2xl bg-red-100 p-6 text-red-800">Este pedido fue cancelado.</div>
+
+  <% else %>
+    <div class="rounded-2xl bg-green-100 p-6 text-green-800">
+      <p class="font-semibold">Tu pedido está <%= status_label(@order).downcase %>. 🎉</p>
+    </div>
+  <% end %>
+
+  <div class="text-center">
+    <%= link_to "Escríbenos por WhatsApp", whatsapp_url("¡Hola Kira Cookies! Sobre mi pedido ##{@order.id}"),
+          target: "_blank", rel: "noopener",
+          class: "inline-block rounded-full bg-green-600 px-5 py-2 text-white font-semibold hover:bg-green-700" %>
+  </div>
+
+  <p class="text-center text-xs text-gray-500">Guarda este enlace para ver el estado de tu pedido.</p>
 </section>
