@@ -1,0 +1,28 @@
+es:
+  activerecord:
+    models:
+      order: Pedido
+      product: Galleta
+    attributes:
+      order:
+        customer_name: Nombre
+        phone: WhatsApp
+        fulfillment: Tipo de entrega
+        address: Dirección
+        ready_on: Fecha de entrega
+        notes: Notas
+        payment_method: Método de pago
+        payment_reference: Número de referencia
+        payment_receipt: Capture del pago
+      product:
+        name: Nombre
+        description: Descripción
+        price_cents: Precio
+        photo: Foto
+  errors:
+    messages:
+      in_past: no puede ser en el pasado
+      no_items: El pedido no tiene galletas
+      receipt_missing: es obligatorio
+      receipt_type: debe ser una imagen o PDF
+      receipt_size: debe pesar menos de 5 MB

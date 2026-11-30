@@ -43,22 +43,20 @@ class Order < ApplicationRecord
   private
 
   def ready_on_not_in_past
-    if ready_on.present? && ready_on < Date.current
-      errors.add(:ready_on, "can't be in the past")
-    end
+    errors.add(:ready_on, :in_past) if ready_on.present? && ready_on < Date.current
   end
 
   def must_have_items
-    errors.add(:base, "Order has no items") if order_items.empty?
+    errors.add(:base, :no_items) if order_items.empty?
   end
 
   def receipt_attached_and_valid
     if !payment_receipt.attached?
-      errors.add(:payment_receipt, "must be attached")
+      errors.add(:payment_receipt, :receipt_missing)
     elsif !payment_receipt.blob.content_type.in?(RECEIPT_TYPES)
-      errors.add(:payment_receipt, "must be an image or PDF")
+      errors.add(:payment_receipt, :receipt_type)
     elsif payment_receipt.blob.byte_size > 5.megabytes
-      errors.add(:payment_receipt, "must be under 5 MB")
+      errors.add(:payment_receipt, :receipt_size)
     end
   end
 end

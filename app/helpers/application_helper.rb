@@ -15,7 +15,7 @@ module ApplicationHelper
   }.freeze
 
   def money(cents)
-    number_to_currency(cents / 100.0)
+    number_to_currency(cents / 100.0, locale: :en)
   end
 
   def status_label(order)
